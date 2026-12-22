@@ -104,4 +104,13 @@ Categorias disponíveis: `GROCERIES`, `PHARMA` e `AUTO`.
 
 ## O que eu aprendi
 
-<!-- ESCREVER COM AS SUAS PALAVRAS ANTES DE ENTREGAR -->
+- **Tool Calling:** a IA não grava nada sozinha. Ela só escolhe qual método anotado com `@Tool` chamar e com quais parâmetros. Quem executa e valida é o código Java.
+- **Conta fica no código:** modelos de linguagem podem errar somas, por isso o total por categoria é calculado em Java, em centavos.
+- **Regra no domínio:** com a validação em `Transaction`, a mesma regra vale para o REST e para a IA, sem código duplicado.
+- **Unidade de dinheiro:** guardar em centavos evita erro de arredondamento, mas exige converter na saída. O projeto base esquecia de dividir por 100, e um teste provou o bug.
+- **Testes sem dependência externa:** com um repositório em memória e H2, as regras são testadas sem chave da OpenAI e sem Docker.
+
+## Status dos testes
+
+- Os testes automatizados (validação, cálculo do resumo, conversão de centavos e inicialização da aplicação) rodam no GitHub Actions e passam.
+- Não executei o fluxo de áudio com a API real da OpenAI. Os comandos para testá-lo estão em "Como testar".
