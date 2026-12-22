@@ -104,10 +104,11 @@ Categorias disponíveis: `GROCERIES`, `PHARMA` e `AUTO`.
 
 ## O que eu aprendi
 
-- **Tool Calling:** a IA não grava nada sozinha. Ela só escolhe qual método anotado com `@Tool` chamar e com quais parâmetros. Quem executa e valida é o código Java.
-- **Conta fica no código:** modelos de linguagem podem errar somas, por isso o total por categoria é calculado em Java, em centavos.
-- **Regra no domínio:** com a validação em `Transaction`, a mesma regra vale para o REST e para a IA, sem código duplicado.
-- **Unidade de dinheiro:** guardar em centavos evita erro de arredondamento, mas exige converter na saída. O projeto base esquecia de dividir por 100, e um teste provou o bug.
+- A IA não salva nada sozinha. Com Tool Calling, ela só decide qual método do meu código chamar e com quais dados. Quem executa e valida é o Java.
+- Conta não fica com a IA. Modelo de linguagem pode errar soma, então o total por categoria é calculado no código, em centavos.
+- Regra de negócio fica no domínio. Coloquei a validação em `Transaction`, e ela passou a valer para o REST e para a IA sem repetir código.
+- Dinheiro em centavos evita erro de arredondamento, mas precisa ser convertido na saída. O projeto base esquecia de dividir por 100, e eu provei o bug com um teste.
+- Dá para testar as regras sem depender de nada externo: usei um repositório em memória e o banco H2, sem chave da OpenAI e sem Docker.
 - **Testes sem dependência externa:** com um repositório em memória e H2, as regras são testadas sem chave da OpenAI e sem Docker.
 
 ## Status dos testes
